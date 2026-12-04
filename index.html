@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080807">
+  <title>Name Constellation — Find Your Name</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="brand">N E W&nbsp; O C C U L T I S T</header>
+
+    <section class="intro">
+      <p class="eyebrow">DISCOVER YOUR PATTERN</p>
+      <h1>FIND YOUR NAME <span>·</span> <small id="stepCount">0/12</small></h1>
+      <div class="name-display" id="nameDisplay">YOUR NAME</div>
+      <div class="spaced-name" id="spacedName">E N T E R&nbsp; A&nbsp; N A M E</div>
+    </section>
+
+    <section class="diagram-wrap" aria-label="Alphabet constellation">
+      <svg id="constellation" viewBox="0 0 600 600" role="img" aria-label="Your name represented as connected letters">
+        <defs>
+          <filter id="goldGlow" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="5" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="2.5" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <circle class="outer-ring" cx="300" cy="300" r="222"/>
+        <circle class="inner-ring" cx="300" cy="300" r="215"/>
+        <g id="connections"></g>
+        <g id="dots"></g>
+        <g id="letters"></g>
+      </svg>
+    </section>
+
+    <section class="sequence" id="sequence" aria-label="Name letter sequence"></section>
+
+    <section class="controls">
+      <label for="nameInput">ENTER YOUR NAME</label>
+      <div class="input-row">
+        <input id="nameInput" type="text" maxlength="24" placeholder="e.g. Olivia" autocomplete="off" spellcheck="false">
+        <button id="generateBtn" type="button">GENERATE</button>
+      </div>
+      <p class="hint">Use letters A–Z. Spaces and punctuation are ignored in the pattern.</p>
+      <div class="action-row">
+        <button class="secondary-btn" id="downloadBtn" type="button" disabled>DOWNLOAD SVG</button>
+        <button class="secondary-btn" id="resetBtn" type="button">RESET</button>
+      </div>
+      <p class="message" id="message" role="status"></p>
+    </section>
+
+    <footer>YOUR NAME. YOUR CONSTELLATION.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
